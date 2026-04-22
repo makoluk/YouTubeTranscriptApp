@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Transcript Fetcher</title>
+    <style>
+      :root {
+        --bg: #f7f4ef;
+        --panel: #ffffff;
+        --text: #17130f;
+        --muted: #6f6458;
+        --accent: #b33a3a;
+        --border: #d8cec0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: radial-gradient(circle at top right, #fbe0c5, var(--bg) 35%, #efe8dd);
+        color: var(--text);
+      }
+      .container {
+        max-width: 920px;
+        margin: 2rem auto;
+        padding: 1rem;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1rem;
+      }
+      h1 {
+        margin-top: 0;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 120px 120px;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+      }
+      input,
+      button,
+      textarea {
+        width: 100%;
+        font: inherit;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        padding: 0.65rem 0.75rem;
+      }
+      button {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+        cursor: pointer;
+      }
+      button[disabled] {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+      .meta {
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin-bottom: 0.75rem;
+        min-height: 1.25rem;
+      }
+      textarea {
+        min-height: 260px;
+        resize: vertical;
+        line-height: 1.45;
+      }
+      pre {
+        background: #1f1a15;
+        color: #f5efe8;
+        padding: 0.8rem;
+        border-radius: 10px;
+        overflow: auto;
+      }
+      @media (max-width: 760px) {
+        .row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>YouTube Transcript</h1>
+        <div class="row">
+          <input id="urlInput" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+          <button id="fetchBtn">Getir</button>
+          <button id="copyBtn" type="button" disabled>Kopyala</button>
+        </div>
+        <div id="meta" class="meta"></div>
+        <textarea id="transcriptOutput" placeholder="Transcript burada gorunecek..." readonly></textarea>
+        <h3>JSON Response</h3>
+        <pre id="jsonOutput">{}</pre>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

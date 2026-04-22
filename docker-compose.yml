@@ -1,0 +1,11 @@
+services:
+  youtube-transcript:
+    build: .
+    container_name: youtube-transcript
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      YTDLP_PATH: /usr/local/bin/yt-dlp

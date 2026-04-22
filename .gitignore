@@ -1,0 +1,7 @@
+node_modules/
+server-test.log
+server-test.err.log
+npm-debug.log*
+.env
+.env.*
+tools/*.exe
